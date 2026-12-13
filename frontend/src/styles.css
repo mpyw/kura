@@ -954,6 +954,14 @@ th,
   font-size: 13px;
   color: var(--text-secondary);
 }
+.toggle-label.checkbox-only {
+  cursor: default;
+  line-height: var(--ui-line-height);
+}
+.toggle-label.checkbox-only > [data-slot="checkbox"] {
+  margin-block-start: calc((1lh - 1rem) / 2);
+  cursor: pointer;
+}
 
 .pre-box,
 .help-example {
@@ -1275,6 +1283,40 @@ th {
   z-index: 1;
   background: var(--surface-alt);
   border-bottom: 1px solid var(--border-strong);
+}
+.restore-col-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  margin-left: -6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out);
+}
+.restore-col-sort-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.restore-col-sort-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.restore-col-sort-icon {
+  flex-shrink: 0;
+  color: var(--accent);
 }
 .snapshot-check-col,
 .snapshot-check-cell {
@@ -3443,6 +3485,9 @@ th {
 }
 [data-slot="textarea"] {
   padding-block: 10px;
+}
+[data-slot="textarea"].line-list-textarea {
+  min-height: calc(var(--ui-spacing) * 40);
 }
 [data-slot="dialog-backdrop"],
 [data-slot="alert-dialog-backdrop"] {

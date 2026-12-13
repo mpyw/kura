@@ -51,7 +51,7 @@ describe("TargetEditor per-destination customization & progressive disclosure", 
     ));
 
     // Act
-    const foldersTextarea = screen.getByLabelText("local-usb 対象のフォルダー");
+    const foldersTextarea = screen.getByLabelText("local-usb バックアップ対象");
     fireEvent.change(foldersTextarea, { target: { value: "/home/user/Photos\n/home/user/Docs" } });
 
     // Assert
@@ -100,7 +100,7 @@ describe("TargetEditor per-destination customization & progressive disclosure", 
 
     expect(screen.getByText("同期タイミング")).toBeTruthy();
     expect(screen.queryByText(/基本の保存先と同期中です/)).toBeNull();
-    expect(screen.queryByLabelText(/対象のフォルダー/)).toBeNull();
+    expect(screen.queryByLabelText(/バックアップ対象/)).toBeNull();
   });
 
   it("reveals mount check path, force-include patterns, and write speed limit with unit selector inside Advanced settings", () => {
@@ -244,5 +244,25 @@ describe("TargetEditor per-destination customization & progressive disclosure", 
     // Assert
     expect(screen.getByText("rclone リモート名とは")).toBeTruthy();
     expect(screen.getByText(/専用 rclone\.conf 内のセクション名/)).toBeTruthy();
+  });
+
+  it("toggles .gitignore only when clicking the checkbox itself, not the label text", () => {
+    // Arrange
+    const profile = createDefaultProfile("work", "Work", ["/home/user/Docs"], "/backup/work");
+    const target = requireTarget(profile.targets[0], "local");
+    const onChange = vi.fn();
+    render(() => <TargetEditor target={target} lang="ja" onChange={onChange} />);
+
+    // Act — clicking label text must not toggle
+    fireEvent.click(screen.getByText(".gitignore のルールに従う"));
+    expect(onChange).not.toHaveBeenCalled();
+
+    // Act — clicking the checkbox itself toggles
+    const checkbox = screen.getByRole("checkbox", { name: ".gitignore のルールに従う" });
+    fireEvent.click(checkbox);
+
+    // Assert
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0]?.[0]?.selection.respectGitignore).toBe(false);
   });
 });
