@@ -76,6 +76,7 @@
   "diagnostics.detail.empty": "从列表选择记录以查看详情",
   "diagnostics.detail.resize_label": "调整运行记录列表与详情面板大小",
   "diagnostics.detail.duration": "耗时",
+  "diagnostics.detail.operation_label": "操作内容",
   "diagnostics.status.running_ellipsis": "运行中…",
   "diagnostics.select_all": "全选",
   "diagnostics.select_row": "选择此记录",
@@ -624,5 +625,9 @@
   "diagnostics.detail.log_level_error": "错误",
   "diagnostics.detail.log_level_plain": "文本",
   "diagnostics.detail.log_expand_all": "展开所有行",
-  "diagnostics.detail.log_collapse_all": "折叠所有行"
+  "diagnostics.detail.log_collapse_all": "折叠所有行",
+  "diagnostics.detail.log_lines_filtered_count": "{shown} / {total} 行",
+  "diagnostics.detail.log_level_filter_label": "按级别筛选",
+  "diagnostics.detail.log_level_filter_clear": "显示全部",
+  "diagnostics.detail.log_level_filter_empty": "没有符合所选级别的日志"
 }
